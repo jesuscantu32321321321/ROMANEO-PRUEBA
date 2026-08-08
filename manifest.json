@@ -1,0 +1,22 @@
+{
+    "name": "QR Scanner - Inventario",
+    "short_name": "QR Inventario",
+    "description": "Escanea códigos QR y extrae lote, caducidad, SKU y peso para exportar a Excel",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#1a73e8",
+    "theme_color": "#1a73e8",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%231a73e8' rx='4'/%3E%3Ctext x='12' y='17' font-size='14' text-anchor='middle' fill='white'%3E📦%3C/text%3E%3C/svg%3E",
+            "sizes": "192x192",
+            "type": "image/svg+xml"
+        },
+        {
+            "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%231a73e8' rx='4'/%3E%3Ctext x='12' y='17' font-size='14' text-anchor='middle' fill='white'%3E📦%3C/text%3E%3C/svg%3E",
+            "sizes": "512x512",
+            "type": "image/svg+xml"
+        }
+    ]
+}

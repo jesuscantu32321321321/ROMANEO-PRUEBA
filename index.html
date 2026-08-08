@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a73e8">
+    <title>QR Scanner - Inventario</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <h1>📦 QR Scanner</h1>
+                <p>Escaneo de productos</p>
+            </div>
+        </header>
+
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="showTab('scanner')">📷 Escanear</button>
+            <button class="tab-btn" onclick="showTab('data')">📋 Datos</button>
+        </div>
+
+        <div class="tab-content" id="scanner-tab">
+            <div class="scanner-container">
+                <div id="reader" class="qr-reader"></div>
+                <div class="scanner-overlay">
+                    <div class="scan-frame"></div>
+                    <p class="scan-text">Apunta al código QR</p>
+                </div>
+            </div>
+
+            <div class="manual-input-container">
+                <button class="btn-secondary" onclick="toggleManualInput()">✏️ Ingresar manualmente</button>
+                <div class="manual-input" id="manual-input" style="display:none;">
+                    <textarea id="manual-qr-data" placeholder="Pega aquí el contenido del QR..." rows="4"></textarea>
+                    <button class="btn-primary" onclick="processManualInput()">Procesar datos</button>
+                </div>
+            </div>
+
+            <div id="last-scan" class="last-scan-info" style="display:none;">
+                <div class="scan-result">
+                    <h3>✅ Último escaneo</h3>
+                    <div class="result-card">
+                        <div class="result-row"><span class="label">Lote:</span><span class="value" id="last-lote">-</span></div>
+                        <div class="result-row"><span class="label">Caducidad:</span><span class="value" id="last-caducidad">-</span></div>
+                        <div class="result-row"><span class="label">SKU:</span><span class="value" id="last-sku">-</span></div>
+                        <div class="result-row"><span class="label">Peso:</span><span class="value" id="last-kg">-</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="data-tab" style="display:none;">
+            <div class="data-header">
+                <h2>Registros escaneados</h2>
+                <div class="data-actions">
+                    <span class="count-badge" id="total-count">0</span>
+                </div>
+            </div>
+
+            <div class="data-table-container">
+                <table class="data-table" id="data-table">
+                    <thead>
+                        <tr>
+                            <th>Lote</th>
+                            <th>Caducidad</th>
+                            <th>SKU</th>
+                            <th>KG</th>
+                            <th>⚙️</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-tbody"></tbody>
+                </table>
+                <div id="empty-state" class="empty-state">
+                    <p>No hay registros aún</p>
+                    <p class="sub">Escanea un QR para comenzar</p>
+                </div>
+            </div>
+
+            <div class="export-actions">
+                <button class="btn-export" onclick="exportToExcel()">📊 Exportar Excel</button>
+                <button class="btn-danger" onclick="clearAllData()">🗑️ Borrar todo</button>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
